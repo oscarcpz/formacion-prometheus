@@ -115,3 +115,4 @@ $ docker compose up -d
 - Prometheus: http://localhost:9090
 - VictoriaMetrics UI: http://localhost:8428/vmui
 - Grafana: http://localhost:3000
+- Loki: curl http://localhost:3100/loki/api/v1/status/buildinfo

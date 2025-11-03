@@ -2,17 +2,23 @@ version: "3.9"
 
 services:
   app:
+    build:
+      context: .
+      dockerfile: Dockerfile
     image: metis:latest
     container_name: metis
     ports:
       - "8080:8080"
     networks:
-      - obsnet
+      - monitoring
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:8080/actuator/health"]
       interval: 10s
       timeout: 3s
       retries: 10
+    depends_on:
+      - prometheus
+      - loki
 
   prometheus:
     image: prom/prometheus:latest
@@ -28,10 +34,9 @@ services:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prom_data:/prometheus
     depends_on:
-      - app
       - victoria
     networks:
-      - obsnet
+      - monitoring
 
   victoria:
     image: victoriametrics/victoria-metrics:latest
@@ -44,7 +49,18 @@ services:
     volumes:
       - vm_data:/vm-data
     networks:
-      - obsnet
+      - monitoring
+
+  loki:
+    image: grafana/loki:3.1.0
+    container_name: loki
+    ports:
+      - "3100:3100"
+    command: -config.file=/etc/loki/local-config.yaml
+    volumes:
+      - loki-data:/loki
+    networks:
+      - monitoring
 
   grafana:
     image: grafana/grafana:latest
@@ -62,13 +78,16 @@ services:
       - grafana_data:/var/lib/grafana
     depends_on:
       - victoria
+      - prometheus
+      - loki
     networks:
-      - obsnet
+      - monitoring
 
 networks:
-  obsnet:
+  monitoring:
 
 volumes:
   prom_data:
   vm_data:
   grafana_data:
+  loki-data:
