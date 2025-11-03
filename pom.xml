@@ -11,21 +11,15 @@
   <description>Spring Boot demo with Actuator + Micrometer Prometheus</description>
   <properties>
     <java.version>17</java.version>
-    <spring-boot.version>3.3.3</spring-boot.version>
+    <spring-boot.version>3.5.7</spring-boot.version>
     <exec.class>${project.groupId}.${project.name}.App</exec.class>
   </properties>
 
-  <dependencyManagement>
-    <dependencies>
-      <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-dependencies</artifactId>
-        <version>${spring-boot.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-    </dependencies>
-  </dependencyManagement>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.5.7</version>
+  </parent>
 
   <dependencies>
     <dependency>
