@@ -7,19 +7,20 @@ spring:
   banner:
     location: classpath:banner.txt
 
-logging:
-  file:
-    name: metis.log
-  level:
-    root: "debug"
-    org.scalian.metis: "debug"
-    org.springframework.web: "info"
-    org.springframework: "warn"
-    org.apache: "error"
-  logback:
-    rollingpolicy:
-      max-file-size: 10MB
-      max-history: 5
+#logging:
+#  config: classpath:logback-spring.yml
+#  file:
+#    name: metis.log
+#  level:
+#    root: "debug"
+#    org.scalian.metis: "debug"
+#    org.springframework.web: "info"
+#    org.springframework: "warn"
+#    org.apache: "error"
+#  logback:
+#    rollingpolicy:
+#      max-file-size: 10MB
+#      max-history: 5
 
 management:
   endpoints:
